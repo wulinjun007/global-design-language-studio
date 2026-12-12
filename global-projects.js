@@ -1,0 +1,25 @@
+/* GitHub 搜索快照：2026-12-13；查询 "design system" in:description topic:design-systems，按 stars 降序，前 20。星标衡量关注度而非质量；部分项目是目录、提取工具或 Figma 接口，不是 UI 组件库。最后两项是用户资料直接相关的补充项目，不参与榜单排名。 */
+window.GLOBAL_PROJECTS = [
+  {name:'alexpate/awesome-design-systems',url:'https://github.com/alexpate/awesome-design-systems',description:'设计系统资料目录，适合发现和比较案例；本身不是组件库。',stars:26543,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'radix-ui/primitives',url:'https://github.com/radix-ui/primitives',description:'以无障碍和行为基础为重点的 React 组件原语。',stars:19778,archived:false,docs:'https://www.radix-ui.com/primitives',sourceDate:'2026-12-13'},
+  {name:'primer/css',url:'https://github.com/primer/css',description:'GitHub Primer 设计系统的 CSS 实现。',stars:13069,archived:false,docs:'https://primer.style/',sourceDate:'2026-12-13'},
+  {name:'uswds/uswds',url:'https://github.com/uswds/uswds',description:'美国政府网站设计系统，提供组件、设计基础与无障碍指导。',stars:7261,archived:false,docs:'https://designsystem.digital.gov/',sourceDate:'2026-12-13'},
+  {name:'Shopify/polaris-react-archive',url:'https://github.com/Shopify/polaris-react-archive',description:'Shopify Polaris 的 React 历史实现，已归档；用于研究旧版。',stars:6143,archived:true,docs:'https://polaris.shopify.com/',sourceDate:'2026-12-13'},
+  {name:'chakra-ui/zag',url:'https://github.com/chakra-ui/zag',description:'基于状态机的跨框架组件行为基础。',stars:5312,archived:false,docs:'https://zagjs.com/',sourceDate:'2026-12-13'},
+  {name:'geist-org/geist-ui',url:'https://github.com/geist-org/geist-ui',description:'面向网站和应用的设计系统组件库，已归档。',stars:4540,archived:true,docs:'https://geist-ui.dev/',sourceDate:'2026-12-13'},
+  {name:'dembrandt/dembrandt',url:'https://github.com/dembrandt/dembrandt',description:'从网站提取颜色、字体等设计令牌的工具；结果需要人工核对。',stars:4185,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'salesforce-ux/design-system',url:'https://github.com/salesforce-ux/design-system',description:'Salesforce Lightning Design System 的历史仓库，已归档。',stars:3699,archived:true,docs:'https://www.lightningdesignsystem.com/',sourceDate:'2026-12-13'},
+  {name:'southleft/figma-console-mcp',url:'https://github.com/southleft/figma-console-mcp',description:'连接 Figma 的设计系统提取、创建和调试接口；不是 UI 组件库。',stars:3583,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'creativetimofficial/argon-design-system',url:'https://github.com/creativetimofficial/argon-design-system',description:'基于 Bootstrap 4 的 Argon 设计系统与页面示例。',stars:2477,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'arielsalminen/vue-design-system',url:'https://github.com/arielsalminen/vue-design-system',description:'用于构建设计系统的 Vue 工具和起步框架。',stars:2191,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'frctl/fractal',url:'https://github.com/frctl/fractal',description:'用于构建和记录组件库的工具，已归档。',stars:2125,archived:true,docs:'https://fractal.build/',sourceDate:'2026-12-13'},
+  {name:'feimacode/open-design-agent-kit',url:'https://github.com/feimacode/open-design-agent-kit',description:'面向编码智能体的设计系统与导出工具集合。',stars:1258,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'salesforce/design-system-react',url:'https://github.com/salesforce/design-system-react',description:'Salesforce Lightning Design System 的 React 组件实现。',stars:997,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'matt-auckland/retro-css',url:'https://github.com/matt-auckland/retro-css',description:'复古风 CSS 框架与设计系统清单；本身是资源目录。',stars:961,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'jbranchaud/awesome-react-design-systems',url:'https://github.com/jbranchaud/awesome-react-design-systems',description:'React 设计系统资源目录。',stars:940,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'klaufel/awesome-design-systems',url:'https://github.com/klaufel/awesome-design-systems',description:'面向开发者的设计系统书签和文章目录。',stars:918,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'saadeghi/design-systems',url:'https://github.com/saadeghi/design-systems',description:'知名设计系统、设计语言和指南清单。',stars:862,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'govau/design-system-components',url:'https://github.com/govau/design-system-components',description:'澳大利亚政府设计系统的组件代码与测试，已归档。',stars:736,archived:true,docs:'',sourceDate:'2026-12-13'},
+  {name:'VoltAgent/awesome-design-md',url:'https://github.com/VoltAgent/awesome-design-md',description:'品牌 DESIGN.md 规范集合，是现有工作台的重要资料来源；独立补充，不属上述榜单。',stars:139593,archived:false,docs:'',sourceDate:'2026-12-13'},
+  {name:'google-labs-code/design.md',url:'https://github.com/google-labs-code/design.md',description:'向编码智能体描述视觉身份的 DESIGN.md 格式规范；独立补充，不属上述榜单。',stars:29937,archived:false,docs:'',sourceDate:'2026-12-13'}
+];

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="发现全球设计语言，阅读规范、比较细节，并把灵感带进你的网站。" />
+  <title>形序 · 全球设计工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="apple.css" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#library" aria-label="返回资料库">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span><b>形序</b><small>全球设计工作台</small></span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <button class="nav-item is-active" data-view="library">资料库</button>
+        <button class="nav-item" data-view="compare">对比台 <span id="compareCount">0</span></button>
+        <button class="nav-item" data-view="output">输出器</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="toggleTheme" aria-label="切换明暗主题">◐</button>
+        <a class="ghost-button" id="openNotion" href="#" target="_blank" rel="noopener">Notion 原库 ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="libraryView" class="view is-active">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <span class="eyebrow">资料导航</span>
+            <button id="clearFilters" class="text-button">重置</button>
+          </div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="网站、Token、组件、颜色…" autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-group">
+            <h3>来源</h3>
+            <label class="check-row"><input type="checkbox" name="source" value="notion" checked><span>Notion 精选</span><em id="notionFilterCount">—</em></label>
+            <label class="check-row"><input type="checkbox" name="source" value="local" checked><span>本地 Markdown</span><em id="localFilterCount">—</em></label>
+          </div>
+          <div class="filter-group">
+            <h3>资料类型</h3>
+            <div id="kindFilters"></div>
+          </div>
+          <div class="filter-group">
+            <h3>行业语言</h3>
+            <div id="categoryFilters" class="chip-list"></div>
+          </div>
+          <div class="filter-group compact">
+            <h3>证据完整度</h3>
+            <label class="check-row"><input type="checkbox" name="confidence" value="高"><span>高</span><span class="signal high"></span></label>
+            <label class="check-row"><input type="checkbox" name="confidence" value="中"><span>中</span><span class="signal medium"></span></label>
+            <label class="check-row"><input type="checkbox" name="confidence" value="待补充"><span>待补充</span><span class="signal low"></span></label>
+          </div>
+          <div class="source-note">
+            <span>证据边界</span>
+            <p>资料为已有 Markdown 的公开副本。部分 Notion 索引使用匹配的本地资料或第三方正文；网址是自动提取的候选，使用前请核对。预览是视觉示意，非原站复刻。</p>
+          </div>
+        </aside>
+
+        <section class="library-content">
+          <div class="hero-strip">
+            <div>
+              <span class="eyebrow">设计灵感，落地有据</span>
+              <h1>看见好的设计。<br>做出自己的表达。</h1>
+              <p class="hero-description">探索全球网站的设计语言，预览、对比规范，并将它们带进下一个项目。</p>
+            </div>
+            <div class="hero-stats">
+              <div><strong id="totalStat">—</strong><span>可浏览文档</span></div>
+              <div><strong id="siteStat">—</strong><span>识别站点/主题</span></div>
+              <div><strong id="highStat">—</strong><span>高完整度</span></div>
+            </div>
+          </div>
+
+          <div class="library-toolbar">
+            <div>
+              <h2>探索设计规范</h2>
+              <p><span id="resultCount">—</span> 个结果 · 选择卡片查看规范原文</p>
+            </div>
+            <div class="toolbar-actions">
+              <select id="sortSelect" aria-label="排序">
+                <option value="notion">Notion 精选优先</option>
+                <option value="confidence">完整度优先</option>
+                <option value="title">名称 A–Z</option>
+                <option value="size">正文信息量</option>
+              </select>
+              <div class="segmented" aria-label="视图模式">
+                <button class="is-active" data-density="grid" title="卡片视图">▦</button>
+                <button data-density="list" title="列表视图">☷</button>
+              </div>
+            </div>
+          </div>
+          <div id="activeFilters" class="active-filters"></div>
+          <div id="cardGrid" class="card-grid" aria-live="polite"></div>
+          <button id="loadMore" class="load-more">继续加载</button>
+          <div id="emptyState" class="empty-state" hidden>
+            <div>⌕</div><h3>没有匹配的规范</h3><p>换个关键词，或清除部分筛选条件。</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="compareView" class="view standalone-view">
+        <div class="page-head">
+          <span class="eyebrow">并排决策</span>
+          <h1>设计语言对比台</h1>
+          <p>最多放入 3 份规范。比较色彩、字体、圆角、间距、组件与证据完整度。</p>
+        </div>
+        <div id="compareGrid" class="compare-grid"></div>
+        <div id="compareEmpty" class="compare-empty">
+          <div class="empty-orbit"><i></i><i></i><i></i></div>
+          <h2>还没有加入对比的规范</h2>
+          <p>回到资料库，在卡片上点“＋ 对比”。</p>
+          <button class="primary-button" data-goto="library">去选规范</button>
+        </div>
+      </section>
+
+      <section id="outputView" class="view standalone-view output-view">
+        <div class="page-head split-head">
+          <div><span class="eyebrow">从研究到生产</span><h1>网站样式输出器</h1><p>选择一份规范与页面类型，生成一套可复制的 CSS 变量和设计 Brief。</p></div>
+          <label class="output-picker"><span>当前规范</span><select id="outputDocSelect"></select></label>
+        </div>
+        <div class="output-layout">
+          <div class="output-controls panel">
+            <h3>页面类型</h3>
+            <div class="template-pills">
+              <button class="is-active" data-template="landing">首页</button>
+              <button data-template="dashboard">产品界面</button>
+              <button data-template="commerce">内容页</button>
+            </div>
+            <h3>生成内容</h3>
+            <label class="switch-row"><span><b>CSS Variables</b><small>色彩、排版、圆角、间距</small></span><input type="checkbox" checked disabled></label>
+            <label class="switch-row"><span><b>设计 Brief</b><small>设计语言、组件建议与证据边界</small></span><input type="checkbox" checked disabled></label>
+            <label class="switch-row"><span><b>来源注释</b><small>保留原始 Markdown 与官网链接</small></span><input id="includeSource" type="checkbox" checked></label>
+            <div class="output-actions"><button id="copyCss" class="primary-button">复制 CSS</button><button id="downloadBrief" class="secondary-button">下载 Brief.md</button></div>
+          </div>
+          <div class="output-preview panel">
+            <div class="panel-label"><span>实时预览</span><em id="previewLabel">—</em></div>
+            <div id="outputCanvas" class="mock-canvas"></div>
+          </div>
+          <div class="code-panel panel">
+            <div class="panel-label"><span>tokens.css</span><button id="copyCssMini" class="text-button">复制</button></div>
+            <pre id="cssOutput"><code></code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="detailDrawer" class="detail-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <article class="drawer-panel">
+      <header class="drawer-head">
+        <div><span id="drawerSource" class="source-badge">—</span><span id="drawerConfidence" class="confidence-badge">—</span></div>
+        <div class="drawer-actions"><a id="drawerWebsite" class="secondary-button" href="#" target="_blank" rel="noopener">访问来源网站 ↗</a><button id="drawerCopyMd" class="secondary-button">复制 Markdown</button><button id="drawerCompare" class="secondary-button">＋ 对比</button><button class="icon-button" data-close-drawer aria-label="关闭详情">×</button></div>
+      </header>
+      <div class="drawer-title"><p id="drawerCategory">—</p><h2 id="drawerTitle">—</h2><p id="drawerSummary">—</p></div>
+      <div class="drawer-tabs" role="tablist">
+        <button data-drawer-tab="preview">原文驱动预览</button>
+        <button data-drawer-tab="tokens">设计令牌</button>
+        <button class="is-active" data-drawer-tab="document">规范原文</button>
+        <button data-drawer-tab="source">来源与边界</button>
+      </div>
+      <div class="drawer-body">
+        <section id="drawerPreview" class="drawer-section"></section>
+        <section id="drawerTokens" class="drawer-section"></section>
+        <section id="drawerDocument" class="drawer-section markdown-body is-active"><div class="doc-loading">正在读取 Markdown…</div></section>
+        <section id="drawerSourcePanel" class="drawer-section"></section>
+      </div>
+    </article>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.bundle.js"></script>
+  <script src="app.js" defer></script>
+  <script src="global-projects.js" defer></script>
+  <script src="projects-ui.js" defer></script>
+</body>
+</html>
